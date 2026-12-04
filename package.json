@@ -5,10 +5,33 @@
   "main": "dist/TwinoidGoals.js",
   "module": "dist/TwinoidGoals.js",
   "types": "dist/TwinoidGoals.d.ts",
+  "exports": {
+    ".": "./dist/TwinoidGoals.js",
+    "./TwinoidGoals": "./dist/TwinoidGoals.js",
+    "./TwinoidGoals.js": "./dist/TwinoidGoals.js",
+    "./TwinoidGoals.d.ts": "./dist/TwinoidGoals.d.ts",
+    "./dist/TwinoidGoals.js": "./dist/TwinoidGoals.js",
+    "./dist/TwinoidGoals.d.ts": "./dist/TwinoidGoals.d.ts",
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "TwinoidGoals": [
+        "dist/TwinoidGoals.d.ts"
+      ],
+      "TwinoidGoals.js": [
+        "dist/TwinoidGoals.d.ts"
+      ],
+      "TwinoidGoals.d.ts": [
+        "dist/TwinoidGoals.d.ts"
+      ]
+    }
+  },
   "scripts": {
-    "build": "rollup --config && rollup --config rollup-declarations.config.mjs && rm -r dist/src",
-    "test": "webpack-dev-server --mode development",
-    "deploy": "bash ./release-dist.bash",
+    "build": "rollup --config && rollup --config rollup-declarations.config.mjs && node -e \"require('node:fs').rmSync('dist/types', { recursive: true, force: true })\"",
+    "test": "webpack serve --mode development",
+    "deploy": "npm publish",
+    "prepack": "pnpm run build",
     "export-xml": "ts-node ./src/exportXmlAsJson.ts"
   },
   "repository": {
@@ -26,28 +49,29 @@
   "author": "Zenoo",
   "license": "MIT",
   "devDependencies": {
-    "@babel/core": "^7.17.8",
-    "@babel/preset-env": "^7.16.4",
-    "@babel/preset-typescript": "^7.16.7",
-    "@pgrabovets/json-view": "^2.7.5",
+    "@babel/core": "^8.0.1",
+    "@babel/preset-env": "^8.0.2",
+    "@babel/preset-typescript": "^8.0.1",
+    "@eslint/js": "^10.0.1",
     "@rollup/plugin-json": "^6.0.1",
-    "@typescript-eslint/eslint-plugin": "^5.18.0",
-    "@typescript-eslint/parser": "^5.18.0",
-    "babel-loader": "^8.2.3",
-    "dotenv": "^10.0.0",
-    "eslint": "^7.32.0",
-    "eslint-config-prettier": "^6.11.0",
-    "eslint-plugin-import": "^2.24.2",
-    "eslint-plugin-prettier": "^3.1.4",
+    "@rollup/plugin-typescript": "^12.3.0",
+    "@types/node": "^24.0.0",
+    "@typescript-eslint/parser": "^8.65.0",
+    "babel-loader": "^10.1.1",
+    "babel-plugin-polyfill-corejs3": "^1.0.0",
+    "core-js": "^3.51.0",
+    "eslint": "^10.8.1",
+    "globals": "^16.0.0",
     "html-webpack-plugin": "^5.5.0",
-    "rollup": "^4.2.0",
+    "json-formatter-js": "^2.5.23",
+    "rollup": "^4.59.0",
     "rollup-plugin-dts": "^6.1.0",
-    "rollup-plugin-typescript2": "^0.36.0",
     "ts-node": "^10.9.1",
-    "typescript": "^4.6.3",
-    "webpack": "^5.65.0",
-    "webpack-cli": "^4.9.1",
-    "webpack-dev-server": "^5.2.1",
+    "tslib": "^2.8.1",
+    "typescript": "^5.9.3",
+    "webpack": "^5.101.0",
+    "webpack-cli": "^7.3.1",
+    "webpack-dev-server": "^6.1.0",
     "xml-js": "^1.6.11"
   },
   "browserslist": {
@@ -61,5 +85,14 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  }
+  },
+  "files": [
+    "dist/TwinoidGoals.js",
+    "dist/TwinoidGoals.d.ts"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "packageManager": "pnpm@10.34.9"
 }

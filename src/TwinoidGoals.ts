@@ -1,4 +1,4 @@
-import { Goal, adjustGoals, getGoal, getUnlockedGoals } from "./common";
+import { type Goal, adjustGoals, getGoal, getUnlockedGoals } from "./common";
 import alphabounceJson from "./json/alphabounce.json";
 import croquemotelJson from "./json/croquemotel.json";
 import dinorpgJson from "./json/dinorpg.json";

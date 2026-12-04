@@ -1,36 +1,21 @@
 /* eslint-disable prefer-named-capture-group */
 const path = require('path');
-const webpack = require('webpack');
-const dotenv = require('dotenv');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
-dotenv.config();
-
-module.exports = (env, argv) => {
+module.exports = (_env, argv) => {
   const dev = argv.mode === 'development';
-
-  const plugins = [
-    new HtmlWebpackPlugin(),
-    new webpack.DefinePlugin({
-      'process.env': JSON.stringify(process.env)
-    })
-  ];
-
-  if (dev) {
-    plugins.push(new webpack.HotModuleReplacementPlugin());
-  }
 
   return {
     entry: './test/index.ts',
     devtool: dev ? 'source-map' : 'none',
-    mode: 'development',
+    mode: argv.mode ?? 'development',
+    experiments: { css: true },
     module: {
       rules: [
         {
           test: /\.(js|ts)$/,
           exclude: /(node_modules|bower_components)/,
-          loader: 'babel-loader',
-          options: { presets: ['@babel/env'] }
+          loader: 'babel-loader'
         }
       ]
     },
@@ -42,6 +27,6 @@ module.exports = (env, argv) => {
     devServer: {
       port: 3000,
     },
-    plugins
+    plugins: [new HtmlWebpackPlugin({ template: './test/index.html' })]
   };
 };

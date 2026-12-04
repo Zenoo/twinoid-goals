@@ -13,8 +13,6 @@ const jsons: Record<GameName, Record<Language, string>> = Games.reduce((acc, gam
 
 // Go through all files in /xml folder recursively and convert them to JSON in /json folder
 const convertXMLtoJSON = (dir: string) => {
-  const promises = [];
-
   const files = fs.readdirSync(dir);
 
   for (const file of files) {

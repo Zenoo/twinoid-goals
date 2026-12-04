@@ -88,7 +88,7 @@ export const adjustGoals = <T extends string> (goals: Record<T, Goal>): Record<T
  * Get a goal by id
  */
 export const getGoal = <T extends string> (goals: Record<T, Goal>) => (id: T): Goal | null => {
-  const goal = goals[id];
+  const { [id]: goal } = goals;
   return goal ? goal : null;
 }
 

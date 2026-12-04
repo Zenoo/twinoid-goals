@@ -16,7 +16,7 @@ LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
 OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 ***************************************************************************** */
-/* global Reflect, Promise, SuppressedError, Symbol */
+/* global Reflect, Promise, SuppressedError, Symbol, Iterator */
 
 
 var __assign = function() {
@@ -57,7 +57,7 @@ var adjustGoals = function (goals) {
  * Get a goal by id
  */
 var getGoal = function (goals) { return function (id) {
-    var goal = goals[id];
+    var _a = goals, _b = id, goal = _a[_b];
     return goal ? goal : null;
 }; };
 /**
@@ -49658,7 +49658,7 @@ var teacherstoryJson = {
 var generateGameStructure = function (goals) { return ({
     goals: goals,
     get: getGoal(goals),
-    getUnlocked: getUnlockedGoals(goals)
+    getUnlocked: getUnlockedGoals(goals),
 }); };
 var alphabounce = generateGameStructure(adjustGoals(alphabounceJson));
 var croquemotel = generateGameStructure(adjustGoals(croquemotelJson));
@@ -49698,7 +49698,7 @@ var TwinoidGoals = {
     snake: snake,
     streetwriter: streetwriter,
     studioquiz: studioquiz,
-    teacherstory: teacherstory
+    teacherstory: teacherstory,
 };
 
 exports.alphabounce = alphabounce;

@@ -34,3 +34,23 @@ import { alphabounce } from 'twinoid-goals';
 
 const planets = alphabounce.get('planets');
 ```
+
+## Development
+
+Use Node.js 24 and the pnpm version pinned in `package.json`. Run
+`corepack enable pnpm` if you use Corepack to manage pnpm.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm test
+```
+
+`pnpm test` starts the browser demo at http://localhost:3000.
+
+## Releases
+
+Release Please opens a release PR on `main`. Merging it creates a GitHub release
+and publishes the package to npm. The npm trusted publisher for `twinoid-goals`
+must allow `npm publish` from the `release-please.yml` workflow in
+`Zenoo/twinoid-goals`. The package is rebuilt automatically before packing.

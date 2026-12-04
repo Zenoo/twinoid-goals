@@ -1,0 +1,53 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #101222;
+  color: #eef0fb;
+}
+
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+h1 { margin: 0 0 1.25rem; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+}
+
+label {
+  display: grid;
+  gap: .35rem;
+  flex: 1 1 12rem;
+  color: #c9cce0;
+  font-size: .9rem;
+}
+
+input, select {
+  min-width: 0;
+  padding: .6rem .75rem;
+  border: 1px solid #434765;
+  border-radius: .5rem;
+  background: #1a1d32;
+  color: inherit;
+  font: inherit;
+}
+
+input:focus-visible, select:focus-visible {
+  outline: 2px solid #c4bbff;
+  outline-offset: 2px;
+}
+
+#result-count { color: #c9cce0; }
+#goals {
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid #343850;
+  border-radius: .65rem;
+  background: #1a1d32;
+  line-height: 1.65;
+}
