@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.4](https://github.com/Zenoo/twinoid-goals/compare/v1.2.3...v1.2.4) (2026-12-04)
+
+
+### Bug Fixes
+
+* Wrong publishing structure ([1b714a9](https://github.com/Zenoo/twinoid-goals/commit/1b714a9ef0542e5ce4226186a61151a3416cb59e))
+
 ## [1.2.3](https://github.com/Zenoo/twinoid-goals/compare/v1.2.2...v1.2.3) (2026-12-04)
 
 
