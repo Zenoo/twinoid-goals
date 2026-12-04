@@ -53,4 +53,12 @@ pnpm test
 Release Please opens a release PR on `main`. Merging it creates a GitHub release
 and publishes the package to npm. The npm trusted publisher for `twinoid-goals`
 must allow `npm publish` from the `release-please.yml` workflow in
-`Zenoo/twinoid-goals`. The package is rebuilt automatically before packing.
+`Zenoo/twinoid-goals`. The workflow rebuilds the library and checks that the npm
+tarball contains only the JavaScript, declarations, manifest, and README at its root.
+
+To preview the release tarball locally:
+
+```sh
+pnpm run stage-package
+npm pack ./build/package --dry-run
+```

@@ -30,8 +30,8 @@
   "scripts": {
     "build": "rollup --config && rollup --config rollup-declarations.config.mjs && node -e \"require('node:fs').rmSync('dist/types', { recursive: true, force: true })\"",
     "test": "webpack serve --mode development",
-    "deploy": "npm publish",
-    "prepack": "pnpm run build",
+    "stage-package": "pnpm run build && node scripts/stage-package.cjs",
+    "deploy": "pnpm run stage-package && npm publish ./build/package",
     "export-xml": "ts-node ./src/exportXmlAsJson.ts"
   },
   "repository": {
